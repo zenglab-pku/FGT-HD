@@ -7,7 +7,7 @@ This file provides an overview of the code folders.
 ```
 FGT-HD/
 ├── model/               # Pre-trained UNI model file
-├── plot/                # Code for plotting, organized by figrue number
+├── plot/                # Code for plotting, organized by figure number
 └── script/              # Code for bioinformatics analysis, organised in the order of the analysis workflow
 ```
 
