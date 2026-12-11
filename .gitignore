@@ -1,0 +1,13 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+
+# Analysis inputs, including patient-level clinical and variant tables.
+# Never commit these; see data availability in the manuscript.
+data/
+results/

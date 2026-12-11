@@ -1,39 +1,34 @@
-# FGT-HD
+# FGT-HD: manuscript analysis code
 
-## Folder Structure
+Code supporting *Integrative multi-omics and high-resolution spatial transcriptomics reveal multicellular architectures of immune suppression in female genital tumors*.
 
-This file provides an overview of the code folders.
+This release follows the manuscript and its figure legends. It integrates retained first-version analyses with revised spatial-compartment, metaprogram, tumor-zone, HPV, multi-omics and benchmark workflows. Figure numbering follows the manuscript.
 
+## Repository layout
+
+```text
+scripts/
+  gsva_helpers.R       Shared GSVA helper sourced by the R scoring notebooks
+  00_preprocessing/    Visium HD conversion and QC
+  01_annotation/       Marker annotation, Spotiphy and subtype integration
+  02_compartments/     Neighborhoods, ten compartments, composition and enrichment
+  03_metaprograms/     NMF + Leiden, consensus programs, GSVA and spatial scores
+  04_multiomics/       Bulk RNA, methylation and miRNA analyses
+  05_tumor_zones/      Signed distances, spatial zones, CAF and HPV analyses
+  06_cnv/              Spatial CNV and matched WES analyses
+  07_hgsoc/            HGSOC CellCharter niches, DEG, GSEA and TAM annotation
+  08_power/            UNI + POWER inference
+  benchmarks/          Segmentation, annotation and neighborhood comparisons
+plot/figure_01..05/    Figure-specific plotting notebooks and scripts
+model/                 Supplied POWER MLP checkpoint; UNI weights are external
 ```
-FGT-HD/
-├── model/               # Pre-trained UNI model file
-├── plot/                # Code for plotting, organized by figure number
-└── script/              # Code for bioinformatics analysis, organised in the order of the analysis workflow
-```
 
-### model/ Directory
+## Scope of this release
 
-POWER is a predictive framework based on a pathology foundation model (UNI), enabling robust stratification of prognosis and anti-angiogenic therapy response using H&E images.
+This is reference code for review, not an executed end-to-end pipeline. Input data, environment lockfiles, upstream sequencing processing (WES copy-number calling, alignment and quantification) and POWER model training, data splitting and evaluation are not included, so the repository is not expected to run as shipped.
 
-### plot/ Directory
+Every file declares the manuscript panels it produces in a `Figures:` header.
 
-Code for reproducing all figures in the paper, organized by figure number:
+Use `scripts/08_power/predict_pcd_from_histology.py --help` for pathology inference options.
 
-- **`Fig1&FigS1/`**: High-resolution spatial plots of FGT
-- **`Fig2&FigS2&FigS3/`**: Identification of spatial cellular subtypes and their molecular clusters in FGT
-- **`Fig3&FigS4&FigS5/`**: CIN heterogeneity and immune phenotypes across pathology subtypes
-- **`Fig4&FigS6&FigS7/`**: Characterization of spatial niches in HGSOC
-- **`Fig5&FigS8&FigS9/`**: Spatial co-localization of TME components
-
-### script/ Directory
-
-Bioinformatics analysis scripts organized in the order of the analysis workflow:
-
-- **`0.Preprocess/`**: Raw data preprocessing and conversion to `.h5ad` format
-- **`1.Annotation/`**: Cell type annotation
-- **`2.CNV/`**: Copy number variation (CNV) inference using inferCNV
-- **`3.Clustering/`**: Spatial domain clustering via CellCharter, and compartment-level clustering through neighboring composition analysis, NMF decomposition, and NMF-based clustering
-- **`4.Distance/`**: Spatial enrichment metrics calculation
-- **`5.Expression_analyses/`**: Differential gene expression (DEG), gene set enrichment analysis (GSEA), and gene signature scoring
-- **`6.Deconvolution/`**: Tumor-associated macrophage (TAM) deconvolution
-- **`7.POWER/`**: POWER predictive framework for prognosis stratification and therapy response prediction from H&E images
+The original MIT license is retained in [LICENSE](LICENSE). Third-party software, reference datasets and UNI weights retain their own terms. The MLP checkpoint is not the UNI foundation-model checkpoint.
