@@ -23,9 +23,7 @@ plot/figure_01..05/    Figure-specific plotting notebooks and scripts
 model/                 Supplied POWER MLP checkpoint; UNI weights are external
 ```
 
-## Scope of this release
-
-This is reference code for review, not an executed end-to-end pipeline. Input data, environment lockfiles, upstream sequencing processing (WES copy-number calling, alignment and quantification) and POWER model training, data splitting and evaluation are not included, so the repository is not expected to run as shipped.
+## Note
 
 Every file declares the manuscript panels it produces in a `Figures:` header.
 
